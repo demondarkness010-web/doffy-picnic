@@ -30,7 +30,7 @@ button { font: inherit; color: inherit; }
   position: relative; height: 100dvh; overflow: hidden;
 }
 .scene {
-  position: absolute; right: 0; top: calc((100dvh - var(--H) * var(--u)) / 2);
+  position: absolute; right: 0; top: min((100dvh - var(--H) * var(--u)) / 2, 100dvh - var(--H) * var(--u)); /* very wide windows trim the top only, never the doll's feet */
   width: calc(var(--W) * var(--u)); height: calc(var(--H) * var(--u));
   container-type: inline-size;
   user-select: none;
