@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doffy's Picnic</title>
+<meta name="description" content="Three baskets, three websites: Cut It Studio, Kiwi and DayDream. Owned by Doffy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 29c-6-3-11-9-11-15 0-4 3-6 6-6 2 0 4 1 5 2 1-1 3-2 5-2 3 0 6 2 6 6 0 6-5 12-11 15z' fill='%23e0262b'/%3E%3Cpath d='M11 6c2-3 4-4 5-4s3 1 5 4c-2 0-4 1-5 2-1-1-3-2-5-2z' fill='%2337a33a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage">
+  <nav class="sign" aria-label="Doffy on social media">
+    <img src="assets/plate-berries.png" alt="" draggable="false">
+    <a class="bar ig" href="https://www.instagram.com/demonslighter" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" class="dot"/></svg>
+      <span>Instagram</span>
+    </a>
+    <a class="bar pin" href="https://in.pinterest.com/demonlighter00/" target="_blank">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.4 1.8-2.4.9 0 1.3.6 1.3 1.4 0 .9-.5 2.1-.8 3.3-.2 1 .5 1.8 1.5 1.8 1.8 0 3.1-1.9 3.1-4.6 0-2.4-1.7-4.1-4.2-4.1-2.9 0-4.5 2.1-4.5 4.4 0 .9.3 1.8.8 2.3l.1.4-.3 1.1c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2.9-.9 2.1-1.3 2.8A10 10 0 1 0 12 2z"/></svg>
+      <span>Pinterest</span>
+    </a>
+  </nav>
+  <div class="owner"><img src="assets/plate-swatch.png" alt="" draggable="false"><span>Owned by Doffy</span></div>
+  <div class="scene" id="scene">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/picnic-tall.webp">
+      <img class="bg" src="assets/picnic-wide-full.webp" alt="" draggable="false">
+    </picture>
+
+    <main class="baskets" aria-label="Three baskets, each holds one website">
+      <button class="basket b1" type="button" data-site="cutit">
+        <span class="site">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/site-tall-cutit-shadow.webp">
+            <img class="drop" src="assets/site-wide-cutit-shadow.webp" alt="" draggable="false">
+          </picture>
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/site-tall-cutit.webp">
+            <img class="shot" src="assets/site-wide-cutit.webp" alt="" draggable="false">
+          </picture>
+        </span>
+        <span class="tag">Cut It Studio</span>
+        <span class="hit" aria-hidden="true"></span>
+      </button>
+      <button class="basket b2" type="button" data-site="kiwi">
+        <span class="site">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/site-tall-kiwi-shadow.webp">
+            <img class="drop" src="assets/site-wide-kiwi-shadow.webp" alt="" draggable="false">
+          </picture>
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/site-tall-kiwi.webp">
+            <img class="shot" src="assets/site-wide-kiwi.webp" alt="" draggable="false">
+          </picture>
+        </span>
+        <span class="tag">Kiwi</span>
+        <span class="hit" aria-hidden="true"></span>
+      </button>
+      <button class="basket b3" type="button" data-site="daydream">
+        <span class="site">
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/site-tall-daydream-shadow.webp">
+            <img class="drop" src="assets/site-wide-daydream-shadow.webp" alt="" draggable="false">
+          </picture>
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="assets/site-tall-daydream.webp">
+            <img class="shot" src="assets/site-wide-daydream.webp" alt="" draggable="false">
+          </picture>
+        </span>
+        <span class="tag">DayDream</span>
+        <span class="hit" aria-hidden="true"></span>
+      </button>
+    </main>
+
+    <button class="girl" type="button" id="girl" aria-label="Ask the picnic helper how it works" aria-controls="bubble" aria-expanded="false">
+      <img src="assets/doll.png" alt="" draggable="false">
+    </button>
+    <section class="bubble hide" id="bubble" aria-live="polite">
+      <div class="bubble-top">
+        <b class="who">Doffy's helper</b>
+        <button class="bx" type="button" id="bubbleX" aria-label="Hide the helper's note">&times;</button>
+      </div>
+      <div class="bubble-body" id="bubbleBody"></div>
+      <div class="bubble-nav" id="bubbleNav"></div>
+    </section>
+  </div>
+</div>
+
+<div class="open" id="open" hidden>
+  <div class="open-veil" id="veil"></div>
+  <section class="crate" id="crate" role="dialog" aria-modal="true" aria-labelledby="crateName">
+    <header class="crate-bar">
+      <span class="crate-tag"><b id="crateName">Kiwi</b><small id="crateWhere"></small></span>
+      <span class="crate-acts">
+        <a class="crate-btn" id="crateNew" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          <span>New tab</span>
+        </a>
+        <button class="crate-btn back" type="button" id="crateClose">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          <span>Back to the picnic</span>
+        </button>
+      </span>
+    </header>
+    <div class="crate-in" id="crateIn">
+      <div class="crate-wait" id="crateWait">Opening…</div>
+    </div>
+  </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
