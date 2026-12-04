@@ -3,11 +3,11 @@
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
 
-  // On the internet (not on Doffy's computer) only DayDream is public. Cut It Studio and Kiwi are private
-  // studios that run at home, so the online picnic never tries to reach a visitor's own "localhost".
+  // On the internet (not on Doffy's computer) DayDream is public, Kiwi opens online behind Doffy's password, and
+  // Cut It Studio runs only at home, so the online picnic never tries to reach a visitor's own "localhost".
   const HOSTED = document.documentElement.dataset.hosted === 'link'; // a share page that only allows plain links
   const ONLINE = HOSTED || !['localhost', '127.0.0.1', ''].includes(location.hostname) || /[?&]online=1/.test(location.search);
-  const PUBLIC = { daydream: 'https://dzoro.pythonanywhere.com/' };
+  const PUBLIC = { daydream: 'https://dzoro.pythonanywhere.com/', kiwi: 'https://doffypicnic.pythonanywhere.com/kiwi/' };
   const AT_HOME = `<p class="warn">This one is Doffy's private studio. It runs on Doffy's own computer, so it can't be opened from the internet.</p>`;
 
   // Each site is tried at these addresses in order; the first one that answers is used.
@@ -52,7 +52,8 @@
   if (ONLINE) {
     PAGES.hello.html = `<h2>Hi! Welcome to Doffy's picnic 🍓</h2>
       <p>Each basket holds one website. <b>DayDream</b> is open to everyone: tap its basket.</p>
-      <p><b>Cut It Studio</b> and <b>Kiwi</b> are private studios on Doffy's own computer. Tap their names below to see what they do.</p>`;
+      <p><b>Kiwi</b> is Doffy's private studio: it opens, then asks for Doffy's password. <b>Cut It Studio</b> runs only on Doffy's own computer. Tap their names below to see what they do.</p>`;
+    PAGES.kiwi.html += `<p class="warn">Online, Kiwi asks for Doffy's password.</p>`;
   }
   const ORDER = Object.keys(PAGES);
 
@@ -143,7 +144,7 @@
       say(id, AT_HOME);
       return;
     }
-    // DayDream doesn't allow being shown inside another page, so it opens on its own
+    // DayDream and Kiwi don't allow being shown inside another page, so they open on their own
     const tab = window.open(url, '_blank');
     if (tab) tab.opener = null; else location.href = url;
   }
