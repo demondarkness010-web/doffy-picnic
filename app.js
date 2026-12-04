@@ -4,16 +4,21 @@
   const $ = (s, el = document) => el.querySelector(s);
 
   // On the internet (not on Doffy's computer) DayDream is public, Kiwi opens online behind Doffy's password, and
-  // Cut It Studio runs only at home, so the online picnic never tries to reach a visitor's own "localhost".
+  // Cut It Studio opens through a link to Doffy's computer while it is on (also behind the password), so the online
+  // picnic never tries to reach a visitor's own "localhost".
   const HOSTED = document.documentElement.dataset.hosted === 'link'; // a share page that only allows plain links
   const ONLINE = HOSTED || !['localhost', '127.0.0.1', ''].includes(location.hostname) || /[?&]online=1/.test(location.search);
-  const PUBLIC = { daydream: 'https://dzoro.pythonanywhere.com/', kiwi: 'https://doffypicnic.pythonanywhere.com/kiwi/' };
-  const FRAMEABLE = new Set([PUBLIC.kiwi]); // online sites that allow opening inside the basket
+  const PUBLIC = {
+    daydream: 'https://dzoro.pythonanywhere.com/',
+    kiwi: 'https://doffypicnic.pythonanywhere.com/kiwi/',
+    cutit: 'https://doffypicnic.pythonanywhere.com/cutit/', // says "asleep" when Doffy's computer is off
+  };
+  const FRAMEABLE = new Set([PUBLIC.kiwi, PUBLIC.cutit]); // online sites that allow opening inside the basket
   const AT_HOME = `<p class="warn">This one is Doffy's private studio. It runs on Doffy's own computer, so it can't be opened from the internet.</p>`;
 
   // Each site is tried at these addresses in order; the first one that answers is used.
   const SITES = {
-    cutit: { name: 'Cut It Studio', urls: ['http://localhost:8787/'] },
+    cutit: { name: 'Cut It Studio', urls: ONLINE ? [PUBLIC.cutit] : ['http://localhost:8787/', PUBLIC.cutit] },
     kiwi: { name: 'Kiwi', urls: ONLINE ? [PUBLIC.kiwi] : ['http://localhost:8765/', PUBLIC.kiwi] },
     daydream: { name: 'DayDream', urls: ['http://localhost:8766/', 'https://dzoro.pythonanywhere.com/'] },
   };
@@ -53,8 +58,9 @@
   if (ONLINE) {
     PAGES.hello.html = `<h2>Hi! Welcome to Doffy's picnic 🍓</h2>
       <p>Each basket holds one website. <b>DayDream</b> is open to everyone: tap its basket.</p>
-      <p><b>Kiwi</b> is Doffy's private studio: it opens, then asks for Doffy's password. <b>Cut It Studio</b> runs only on Doffy's own computer. Tap their names below to see what they do.</p>`;
+      <p><b>Kiwi</b> is Doffy's private studio: it opens, then asks for Doffy's password. <b>Cut It Studio</b> does the same, but only while Doffy's computer is switched on. Tap their names below to see what they do.</p>`;
     PAGES.kiwi.html += `<p class="warn">Online, Kiwi asks for Doffy's password.</p>`;
+    PAGES.cutit.html += `<p class="warn">Online, Cut It asks for Doffy's password, and opens only while Doffy's computer is on.</p>`;
   }
   const ORDER = Object.keys(PAGES);
 
