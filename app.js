@@ -94,7 +94,9 @@
     } catch { return false; } finally { clearTimeout(t); }
   }
   async function find(s) {
-    for (const u of s.urls) { if (await answers(u)) return u; }
+    // an online site that opens inside the basket says "asleep" by itself, and its first answer can take
+    // longer than the check waits (Cut It goes PythonAnywhere -> link -> Doffy's computer), so it isn't checked
+    for (const u of s.urls) { if (FRAMEABLE.has(u) || await answers(u)) return u; }
     return null;
   }
   if (!ONLINE) Object.values(SITES).forEach(async (s) => { s.live = await find(s); });
