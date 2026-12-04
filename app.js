@@ -64,6 +64,36 @@
   }
   const ORDER = Object.keys(PAGES);
 
+  // ---------------------------------------------------------------- the two questions at the door
+  // "Who are you?" and "Who gave it to you?". The page keeps only a fingerprint to check the answers; a second
+  // fingerprint of the same answers is the key that lets Cut It (on Doffy's computer) in without a password.
+  // A browser that answered right once isn't asked again.
+  const CHECK = 'c7ad114255f48a4b0519569365ea762cba5f806b1d1d5cb7b9d155c04e2061b6';
+  const KEY_STORE = 'picnic-key';
+  let picnicKey = '';
+  try { picnicKey = localStorage.getItem(KEY_STORE) || ''; } catch { /* private mode: asked each visit */ }
+  const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))]
+    .map((b) => b.toString(16).padStart(2, '0')).join('');
+  const ask = $('#ask'), askForm = $('#askForm');
+  const stage = $('.stage');
+  if (/^[0-9a-f]{64}$/.test(picnicKey)) ask.hidden = true;
+  else { stage.inert = true; setTimeout(() => askForm.who.focus(), 50); }
+  askForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const a = `${askForm.who.value.trim().toLowerCase()}|${askForm.giver.value.trim().toLowerCase()}`;
+    if (await sha('picnic-check:' + a) !== CHECK) {
+      $('#askErr').textContent = "Hmm, that's not right. Try again.";
+      askForm.classList.remove('shake'); void askForm.offsetWidth; askForm.classList.add('shake');
+      return;
+    }
+    picnicKey = await sha('picnic-key:' + a);
+    try { localStorage.setItem(KEY_STORE, picnicKey); } catch { /* fine: just for this visit */ }
+    ask.hidden = true;
+    stage.inert = false;
+  });
+  // only Cut It's online address takes the key
+  const withKey = (url) => url === PUBLIC.cutit && picnicKey ? `${url}?k=${picnicKey}` : url;
+
   const bubble = $('#bubble'), body = $('#bubbleBody'), nav = $('#bubbleNav'), girl = $('#girl');
   let page = 'hello';
   function say(key, extra = '') {
@@ -173,7 +203,7 @@
     crate.getAnimations().forEach((x) => x.cancel()); veil.getAnimations().forEach((x) => x.cancel());
     $('#crateName').textContent = s.name;
     $('#crateWhere').textContent = where(s.live);
-    $('#crateNew').href = s.live;
+    $('#crateNew').href = withKey(s.live);
 
     showSite(id, s);
 
@@ -214,7 +244,7 @@
       f.dataset.loaded = '1';
       if (opener?.dataset.site === id) { f.hidden = false; wait.hidden = true; }
     }, { once: true });
-    f.src = s.live;
+    f.src = withKey(s.live);
     frames.set(id, f);
     crateIn.appendChild(f);
   }

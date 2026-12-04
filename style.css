@@ -266,3 +266,31 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* the two questions before the picnic */
+.ask {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px;
+  background: rgba(44, 23, 20, .45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.ask[hidden] { display: none; }
+.ask-card {
+  width: min(360px, 100%); padding: 26px 24px 22px; background: #fffaf0; border: 3px solid var(--ink); border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink), inset 0 0 0 3px #fff, inset 0 0 0 5px #f2d6cf;
+}
+.ask-card h1 { margin: 0 0 16px; font: 700 24px/1.15 var(--hand); color: var(--maroon); }
+.ask-card label { display: block; margin-bottom: 12px; font-weight: 600; font-size: 15px; }
+.ask-card input {
+  display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; font-weight: 400;
+  border: 2px solid #e8c9b9; border-radius: 10px; background: #fff; color: var(--ink);
+}
+.ask-card input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px #d8261e2a; }
+.ask-card button {
+  width: 100%; margin-top: 4px; padding: 12px; border: 3px solid var(--ink); border-radius: 12px; cursor: pointer;
+  background: var(--red); color: #fff; font: 700 18px var(--hand); box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .12s var(--ease-out), box-shadow .12s var(--ease-out);
+}
+.ask-card button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.ask-err { min-height: 1.3em; margin: 0 0 8px; color: var(--red-dk); font-size: 14px; }
+.ask-card.shake { animation: ask-shake .4s; }
+@keyframes ask-shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@media (prefers-reduced-motion: reduce) { .ask-card.shake { animation: none; } }
