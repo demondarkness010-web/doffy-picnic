@@ -8,12 +8,13 @@
   const HOSTED = document.documentElement.dataset.hosted === 'link'; // a share page that only allows plain links
   const ONLINE = HOSTED || !['localhost', '127.0.0.1', ''].includes(location.hostname) || /[?&]online=1/.test(location.search);
   const PUBLIC = { daydream: 'https://dzoro.pythonanywhere.com/', kiwi: 'https://doffypicnic.pythonanywhere.com/kiwi/' };
+  const FRAMEABLE = new Set([PUBLIC.kiwi]); // online sites that allow opening inside the basket
   const AT_HOME = `<p class="warn">This one is Doffy's private studio. It runs on Doffy's own computer, so it can't be opened from the internet.</p>`;
 
   // Each site is tried at these addresses in order; the first one that answers is used.
   const SITES = {
     cutit: { name: 'Cut It Studio', urls: ['http://localhost:8787/'] },
-    kiwi: { name: 'Kiwi', urls: ['http://localhost:8765/'] },
+    kiwi: { name: 'Kiwi', urls: ONLINE ? [PUBLIC.kiwi] : ['http://localhost:8765/', PUBLIC.kiwi] },
     daydream: { name: 'DayDream', urls: ['http://localhost:8766/', 'https://dzoro.pythonanywhere.com/'] },
   };
   const where = (url) => url.startsWith('http://localhost') ? 'on this computer' : url.replace(/^https:\/\//, '').replace(/\/$/, '');
@@ -139,12 +140,13 @@
   function openOnline(id, from) {
     if (from.tagName === 'A') return; // a real link: the browser follows it
     const url = PUBLIC[id];
+    if (FRAMEABLE.has(url)) return openSite(id, from); // opens inside the basket, like at home
     if (!url) {
       from.classList.remove('shake'); void from.offsetWidth; from.classList.add('shake');
       say(id, AT_HOME);
       return;
     }
-    // DayDream and Kiwi don't allow being shown inside another page, so they open on their own
+    // DayDream doesn't allow being shown inside another page, so it opens on its own
     const tab = window.open(url, '_blank');
     if (tab) tab.opener = null; else location.href = url;
   }
@@ -181,7 +183,7 @@
   function showSite(id, s) {
     frames.forEach((f) => { f.hidden = true; });
     wait.hidden = true;
-    if (!s.live.startsWith('http://localhost')) {
+    if (!s.live.startsWith('http://localhost') && !FRAMEABLE.has(s.live)) {
       // the online copy doesn't allow being shown inside another page, so it opens in its own tab
       wait.innerHTML = `${s.name} on this computer is asleep.<br><a class="go" href="${s.live}" target="_blank" rel="noopener">Open ${s.name} online ↗</a>`;
       wait.hidden = false;
