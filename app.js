@@ -90,6 +90,7 @@
     try { localStorage.setItem(KEY_STORE, picnicKey); } catch { /* fine: just for this visit */ }
     ask.hidden = true;
     stage.inert = false;
+    preload('cutit');
   });
   // only Cut It's online address takes the key
   const withKey = (url) => url === PUBLIC.cutit && picnicKey ? `${url}?k=${picnicKey}` : url;
@@ -218,6 +219,34 @@
     $('#crateClose').focus();
   }
 
+  // Makes (or reuses) the iframe for a site, without showing it. Called early (as soon as the basket's
+  // address is known) so a slow online link has already loaded by the time the basket is tapped.
+  function makeFrame(id, s) {
+    let f = frames.get(id);
+    if (f && f.dataset.src === s.live) return f;
+    if (f) f.remove();
+    f = document.createElement('iframe');
+    f.dataset.site = id; f.dataset.src = s.live;
+    f.title = s.name;
+    f.allow = 'clipboard-read; clipboard-write; fullscreen; autoplay';
+    f.hidden = true;
+    f.addEventListener('load', () => { f.dataset.loaded = '1'; }, { once: true });
+    f.src = withKey(s.live);
+    frames.set(id, f);
+    crateIn.appendChild(f);
+    return f;
+  }
+
+  // Starts Cut It loading quietly in the background (right after the picnic's two questions are answered,
+  // or at once for a browser that answered them before), so the slow online link isn't waited on at the basket.
+  function preload(id) {
+    const s = SITES[id];
+    if (!FRAMEABLE.has(PUBLIC[id]) || !picnicKey) return;
+    s.live = PUBLIC[id];
+    makeFrame(id, s);
+  }
+  if (ONLINE && picnicKey) preload('cutit');
+
   function showSite(id, s) {
     frames.forEach((f) => { f.hidden = true; });
     wait.hidden = true;
@@ -227,26 +256,13 @@
       wait.hidden = false;
       return;
     }
-    let f = frames.get(id);
-    if (f && f.dataset.src === s.live) {
-      if (f.dataset.loaded) f.hidden = false; else { wait.textContent = `Opening ${s.name}…`; wait.hidden = false; }
-      return;
-    }
-    if (f) f.remove();
-    f = document.createElement('iframe');
-    f.dataset.site = id; f.dataset.src = s.live;
-    f.title = s.name;
-    f.allow = 'clipboard-read; clipboard-write; fullscreen; autoplay';
-    f.hidden = true;
+    const f = makeFrame(id, s);
+    if (f.dataset.loaded) { f.hidden = false; return; }
     wait.textContent = `Opening ${s.name}…`;
     wait.hidden = false;
     f.addEventListener('load', () => {
-      f.dataset.loaded = '1';
       if (opener?.dataset.site === id) { f.hidden = false; wait.hidden = true; }
     }, { once: true });
-    f.src = withKey(s.live);
-    frames.set(id, f);
-    crateIn.appendChild(f);
   }
 
   function closeSite() {
