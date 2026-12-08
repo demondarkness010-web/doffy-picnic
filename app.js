@@ -13,14 +13,14 @@
     kiwi: 'https://doffypicnic.pythonanywhere.com/kiwi/',
     cutit: 'https://doffypicnic.pythonanywhere.com/cutit/', // says "asleep" when Doffy's computer is off
   };
-  const FRAMEABLE = new Set([PUBLIC.kiwi, PUBLIC.cutit]); // online sites that allow opening inside the basket
+  const FRAMEABLE = new Set([PUBLIC.kiwi, PUBLIC.cutit, PUBLIC.daydream]); // online sites that allow opening inside the basket
   const AT_HOME = `<p class="warn">This one is Doffy's private studio. It runs on Doffy's own computer, so it can't be opened from the internet.</p>`;
 
   // Each site is tried at these addresses in order; the first one that answers is used.
   const SITES = {
     cutit: { name: 'Cut It Studio', urls: ONLINE ? [PUBLIC.cutit] : ['http://localhost:8787/', PUBLIC.cutit] },
     kiwi: { name: 'Kiwi', urls: ONLINE ? [PUBLIC.kiwi] : ['http://localhost:8765/', PUBLIC.kiwi] },
-    daydream: { name: 'DayDream', urls: ['http://localhost:8766/', 'https://dzoro.pythonanywhere.com/'] },
+    daydream: { name: 'DayDream', urls: ONLINE ? [PUBLIC.daydream] : ['http://localhost:8766/', PUBLIC.daydream] },
   };
   const where = (url) => url.startsWith('http://localhost') ? 'on this computer' : url.replace(/^https:\/\//, '').replace(/\/$/, '');
 
@@ -185,7 +185,7 @@
       say(id, AT_HOME);
       return;
     }
-    // DayDream doesn't allow being shown inside another page, so it opens on its own
+    // a public site that isn't in FRAMEABLE doesn't allow being shown inside another page, so it opens on its own
     const tab = window.open(url, '_blank');
     if (tab) tab.opener = null; else location.href = url;
   }
