@@ -10,7 +10,7 @@
   const ONLINE = HOSTED || !['localhost', '127.0.0.1', ''].includes(location.hostname) || /[?&]online=1/.test(location.search);
   const PUBLIC = {
     daydream: 'https://dzoro.pythonanywhere.com/',
-    kiwi: 'https://doffypicnic.pythonanywhere.com/kiwi/',
+    kiwi: 'https://dzoro.pythonanywhere.com/kiwi/',
     cutit: 'https://doffypicnic.pythonanywhere.com/cutit/', // says "asleep" when Doffy's computer is off
   };
   const FRAMEABLE = new Set([PUBLIC.kiwi, PUBLIC.cutit, PUBLIC.daydream]); // online sites that allow opening inside the basket
